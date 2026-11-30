@@ -146,8 +146,14 @@ section{padding:96px 0 40px;scroll-margin-top:40px}
 .mbody dl{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:14px;margin-top:10px}
 .mbody dt{color:var(--muted)}
 .mbody .desc{font-size:14px;color:#cfcbe0;margin-top:12px}
-.real-btn{margin-top:16px;width:100%;padding:10px;border:1px dashed var(--gold);border-radius:6px;color:var(--gold2);font-size:13px;letter-spacing:.08em}
+.mbtns{display:flex;gap:8px;margin-top:16px}
+.real-btn{flex:1;padding:10px;border:1px dashed var(--gold);border-radius:6px;color:var(--gold2);font-size:13px;letter-spacing:.08em}
 .real-btn:hover{background:rgba(212,168,67,.1)}
+.xmas-btn{flex:1;padding:10px;border:1px solid #c94a4a;border-radius:6px;color:#ffd6d6;font-size:13px;letter-spacing:.08em;background:rgba(201,74,74,.12)}
+.xmas-btn:hover{background:rgba(201,74,74,.25)}
+.mbox.xmas{border-color:#c94a4a;box-shadow:0 0 50px rgba(201,74,74,.25)}
+.mbox.xmas .mbody{background:linear-gradient(160deg,#2a1420,#141a33)}
+.mbox.xmas .cls{color:#ff9a9a}
 .x{position:absolute;top:8px;right:10px;font-size:22px;color:var(--muted);z-index:2;width:36px;height:36px}
 .mbox.real .mbody{background:linear-gradient(160deg,#1b1b1f,#0e0e10)}
 .mbox.real{border-color:#888}
@@ -324,7 +330,7 @@ footer button{margin-top:10px;color:var(--gold);font-size:12px;letter-spacing:.1
       <q id="mQ"></q>
       <dl id="mDl"></dl>
       <p class="desc" id="mDesc"></p>
-      <button class="real-btn" id="mReal" hidden></button>
+      <div class="mbtns"><button class="real-btn" id="mReal" hidden></button><button class="xmas-btn" id="mXmas">🎄 크리스마스</button></div>
     </div>
   </div>
 </div>
@@ -369,7 +375,7 @@ const P=[
  {id:"kaltoe",g:"guild",n:"칼퇴",img:"vesper",cls:"인간 소서러 · 베스퍼 길드장",reg:"피의 경계",q:"죄송한데 저 내일 출근이라서요.",d:"퇴근 후 접속하는 직장인 길드의 장. 마법진을 띄우면서도 하품을 참는다."},
  {id:"kkang",g:"local",n:"깡통",img:"kkang",cls:"인간 가디언",reg:"엘린",q:"형이 감정해 줄게. 잠깐만 줘 봐.",d:"엘린 광장의 친절한 형님. 뉴비라면 한 번쯤 만난다. 두 번 만나는 사람은 드물다."},
  {id:"dandding",g:"local",n:"반띵",img:"dandding",cls:"설표 수인 레인저 · 브로커",reg:"아우렐 뒷골목",q:"손님, 수수료 0원에 모십니다. 딱 반반이요.",d:"공식 환전보다 싸게 중개한다. 대체로는."},
- {id:"jungbotong",g:"local",n:"정보통",img:"jungbotong",cls:"엘프 · 공략 정보상",reg:"사하렌",q:"이건 비밀인데요.",d:"유적 입구에서 공략을 판다. 단골이 누군지는 비밀이다."},
+ {id:"jungbotong",g:"local",n:"정보통",img:"jungbotong",cls:"엘프 어쌔신 · 공략 정보상",reg:"사하렌",q:"이건 비밀인데요.",d:"유적 입구에서 공략을 판다. 단골이 누군지는 비밀이다."},
  {id:"mush",g:"local",n:"버섯왕",img:"mush",cls:"너구리 수인 테이머",reg:"미르엔 숲",q:"자기야, 저기 버섯 좀 따 줄래? 명당 알려 줄게.",d:"육아 틈틈이 접속하는 채집 유저. 수다가 길다."},
  {id:"yack",g:"local",n:"약팔이",img:"yack",cls:"인간 프리스트",reg:"모르간 늪",q:"해독제 하나 3만 골드. 목숨값이다 아이가.",d:"늪 입구에서 해독제를 판다. 시세의 열 배로."},
  {id:"snowflower",g:"local",n:"설화",img:"snowflower",cls:"엘프 레인저 · 랭커",reg:"프로스트벨",q:"파티는 받지 않습니다.",d:"혼자 사냥하는 무소속 랭커. 설산의 폭설 속에서도 화살이 빗나가지 않는다."},
@@ -416,23 +422,28 @@ renderCards("all");
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));renderCards(b.dataset.f)});
 
 /* 모달 */
-let cur=null,showReal=false;
+let cur=null,showReal=false,showXmas=false;
 function openP(id){
-  cur=P.find(p=>p.id===id);if(!cur)return;showReal=false;fill();$("#modal").classList.add("on");document.body.style.overflow="hidden";
+  cur=P.find(p=>p.id===id);if(!cur)return;showReal=false;showXmas=false;fill();$("#modal").classList.add("on");document.body.style.overflow="hidden";
 }
 function fill(){
-  const p=cur,r=showReal&&p.real;
+  const p=cur,r=showReal&&p.real,x=showXmas&&!r;
   $("#mbox").classList.toggle("real",!!r);
+  $("#mbox").classList.toggle("xmas",x);
   $("#mImg").style.opacity=0;
-  setTimeout(()=>{$("#mImg").src=`img/${r?p.real.img:p.img}.jpg`;$("#mImg").alt=r?p.real.n:p.n;$("#mImg").style.opacity=1},150);
-  $("#mCls").textContent=r?"LOG OUT · 현실":p.cls;
+  const im=$("#mImg");
+  im.onerror=x?()=>{im.onerror=null;im.src=`img/${p.img}.jpg`;$("#mCls").textContent="✦ CHRISTMAS · 준비 중"}:null;
+  setTimeout(()=>{im.src=x?`img/xmas/${p.id}.jpg`:`img/${r?p.real.img:p.img}.jpg`;im.alt=r?p.real.n:p.n;im.style.opacity=1},150);
+  const xb=$("#mXmas");xb.hidden=!!r;xb.textContent=x?"▸ 원래 모습":"🎄 크리스마스";
+  $("#mCls").textContent=r?"LOG OUT · 현실":x?"✦ MERRY CHRISTMAS · 10,000 기념":p.cls;
   $("#mName").textContent=r?p.real.n:p.n;
   $("#mQ").style.display=r?"none":"block";$("#mQ").textContent=p.q;
   $("#mDl").innerHTML=r?`<dt>정보</dt><dd>${p.real.i}</dd><dt>아바타</dt><dd>${p.n}</dd>`:`<dt>주 활동</dt><dd>${p.reg}</dd>`;
   $("#mDesc").textContent=r?p.real.d:p.d;
   const b=$("#mReal");b.hidden=!p.real;if(p.real)b.textContent=r?"▸ 다시 접속하기":"▸ 로그아웃하면…";
 }
-$("#mReal").onclick=()=>{showReal=!showReal;fill()};
+$("#mReal").onclick=()=>{showReal=!showReal;showXmas=false;fill()};
+$("#mXmas").onclick=()=>{showXmas=!showXmas;fill()};
 function closeM(){$("#modal").classList.remove("on");document.body.style.overflow=""}
 $("#mx").onclick=closeM;
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
