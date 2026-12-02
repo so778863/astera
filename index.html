@@ -118,6 +118,21 @@ section{padding:96px 0 40px;scroll-margin-top:40px}
 .guild h3{font-family:Cinzel,serif;letter-spacing:.15em;color:var(--gold2)}
 .guild .tag{font-size:13px;color:var(--muted)}
 .guild .lead{font-size:13px;margin-top:6px}
+.hiddens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.hjob{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#05060c;cursor:pointer;text-align:left;aspect-ratio:3/4}
+.hjob .art{position:absolute;inset:0;background-size:cover;background-position:center 25%;filter:brightness(.18) blur(6px) grayscale(.6);transform:scale(1.08);transition:filter .9s,transform .9s}
+.hjob.open .art{filter:none;transform:scale(1)}
+.hjob .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold2);transition:opacity .5s}
+.hjob .lock b{font-family:Cinzel,serif;font-size:34px;letter-spacing:.3em}
+.hjob .lock span{font-size:13px;color:var(--muted);letter-spacing:.15em}
+.hjob.open .lock{opacity:0}
+.hjob .bd{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(7,9,18,.96) 45%);opacity:0;transform:translateY(10px);transition:opacity .6s .3s,transform .6s .3s}
+.hjob.open .bd{opacity:1;transform:none}
+.hjob h3{font-family:Cinzel,serif;letter-spacing:.15em;color:var(--gold2);font-size:15px}
+.hjob .ko{font-family:"Gowun Batang",serif;font-size:22px;margin:2px 0 6px}
+.hjob p{font-size:13px;color:#cfcbe0}
+.hjob .reg{font-size:12px;color:var(--gold);margin-bottom:6px}
+.hnote{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
 
 /* 유저 */
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
@@ -227,7 +242,7 @@ footer button{margin-top:10px;color:var(--gold);font-size:12px;letter-spacing:.1
   <div class="wrap nav">
     <img src="img/logo.png" alt="ASTERA">
     <nav>
-      <a href="#intro">소개</a><a href="#world">월드</a><a href="#guild">길드</a><a href="#users">유저</a><a href="#guide">가이드</a>
+      <a href="#intro">소개</a><a href="#world">월드</a><a href="#guild">길드</a><a href="#users">유저</a><a href="#hidden">히든</a><a href="#guide">가이드</a>
     </nav>
   </div>
 </header>
@@ -274,6 +289,18 @@ footer button{margin-top:10px;color:var(--gold);font-size:12px;letter-spacing:.1
         <button data-f="local">지역</button>
       </div>
       <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section id="hidden">
+    <div class="wrap">
+      <div class="sec-h"><span class="en">HIDDEN</span><h2>아무도 확실히 모르는 직업</h2></div>
+      <div class="hiddens">
+        <button class="hjob reveal"><div class="art" style="background-image:url(img/hidden/astera-witch.jpg)"></div><div class="lock"><b>???</b><span>모르간 늪</span></div><div class="bd"><h3>WITCH</h3><div class="ko">마녀</div><div class="reg">모르간 늪</div><p>늪 깊은 곳, 반짝이는 걸 좋아하는 누군가가 산다.</p></div></button>
+        <button class="hjob reveal"><div class="art" style="background-image:url(img/hidden/astera-samurai.jpg)"></div><div class="lock"><b>???</b><span>오르셀 제도</span></div><div class="bd"><h3>SAMURAI</h3><div class="ko">사무라이</div><div class="reg">오르셀 제도</div><p>동쪽 섬, 아무도 없는 도장에서 밤마다 검 소리가 난다.</p></div></button>
+        <button class="hjob reveal"><div class="art" style="background-image:url(img/hidden/astera-siren.jpg)"></div><div class="lock"><b>???</b><span>침묵의 해구</span></div><div class="bd"><h3>SIREN</h3><div class="ko">세이렌</div><div class="reg">침묵의 해구</div><p>소리가 사라진 바다가 있다. 그 입구를 아는 건 말을 못 한다.</p></div></button>
+      </div>
+      <p class="hnote">직업 선택 창에는 없다. 그 지역의 오래된 부탁을 끝까지 들어준 사람만 얻는다.</p>
     </div>
   </section>
 
@@ -453,6 +480,7 @@ document.addEventListener("click",e=>{const c=e.target.closest(".card,.guild");i
 /* 스크롤 등장 · 메뉴 표시 */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.querySelectorAll(".hjob").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("open")));
 const links=[...document.querySelectorAll(".nav nav a")];
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>so.observe(s));
